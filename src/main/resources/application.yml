@@ -1,0 +1,25 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: worker
+  r2dbc:
+    url: r2dbc:postgresql://localhost:5432/files?schema=files
+    username: omar
+    password: omar
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: omar
+    password: omar
+  amqp:
+    deserialization:
+      trust:
+        all: true
+app:
+  rabbit:
+    exchange: app.exchange
+    routingKey: file.uploaded
+    queue: app.queue
+    downloadedRoutingKey: file.downloaded
+    downloadedQueue: app.queue.downloaded
